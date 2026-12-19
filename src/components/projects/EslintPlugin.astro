@@ -1,33 +1,20 @@
 ---
-import Project from "../../layouts/Project.astro";
+const examples = [
+  { valid: true, path: "src/user-profile/card.ts" },
+  { valid: true, path: "src/user-profile/card.test.ts" },
+  { valid: false, path: "src/userProfile/card.ts" },
+  { valid: false, path: "src/user-profile/Card.ts" },
+];
 ---
 
-<Project>
-  <h2 class="text-center mb-2">Eslint Plugin Filename Consistency</h2>
-
-  <p>
-    This Eslint plugin allows users to enforce certain naming case to their
-    files and folders names.
-  </p>
-  <p>
-    For example
-    <code>camelCase</code>
-    or
-    <code>kebab-case</code>.
-  </p>
-
-  <ul>
+<h2>Example · kebab-case</h2>
+<ul class="my-4 font-mono text-[.83em] leading-loose text-neutral-300">
+  {examples.map(({ valid, path }) => (
     <li>
-      <a href="https://github.com/wmdanor/eslint-plugin-filename-consistency">
-        Repository
-      </a>
+      <span aria-hidden="true">{valid ? "✓" : "✕"}</span>
+      <span class="sr-only">{valid ? "Valid" : "Invalid"}</span>
+      <code>{path}</code>
     </li>
-    <li>
-      <a
-        href="https://www.npmjs.com/package/eslint-plugin-filename-consistency"
-      >
-        NPM link
-      </a>
-    </li>
-  </ul>
-</Project>
+  ))}
+</ul>
+<p>Optional lowercase extension check. Regex exclusions for files, paths and individual folders.</p>

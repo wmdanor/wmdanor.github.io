@@ -1,23 +1,42 @@
 @import "tailwindcss";
 
 @layer base {
-    h1 {
-        @apply text-3xl font-bold
-    }
+  :root {
+    color-scheme: dark;
+    --rule: #383838;
+  }
 
-    h2 {
-        @apply text-2xl font-bold
-    }
+  body {
+    font-size: .9375rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
 
-    h3 {
-        @apply text-xl font-bold
-    }
+  a {
+    @apply inline-flex min-h-11 items-center gap-1 text-[.94em] font-medium text-sky-400;
+  }
 
-    a {
-        @apply text-sky-400
-    }
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
 
-    ul > li {
-        @apply list-disc list-inside
-    }
+  :focus-visible {
+    outline: 2px solid var(--color-sky-400);
+    outline-offset: 3px;
+  }
+
+  main h2 {
+    font-size: 1.03em;
+    font-weight: 600;
+  }
+
+  p {
+    @apply mb-[.6em] text-neutral-300;
+  }
+
+  @media (min-width: 48rem) {
+    body { font-size: 1rem; }
+    a { min-height: 30px; }
+  }
 }

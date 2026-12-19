@@ -4,6 +4,8 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
+  site: "https://wmdanor.com",
+  trailingSlash: "always",
   vite: {
     plugins: [tailwindcss()],
   },

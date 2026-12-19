@@ -1,3 +1,51 @@
-<div class="my-2 py-3 px-5 border">
-  <slot />
+---
+import Navigation from "../components/Navigation.astro";
+import type { Project } from "../projects";
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+---
+
+<details class="border-b border-neutral-700 open:pb-4 md:hidden">
+  <summary class="flex min-h-12 cursor-pointer items-center justify-between text-sky-400">
+    {project.group} / {project.label}
+  </summary>
+  <Navigation />
+</details>
+<div class="mt-6 md:mt-10 md:grid md:grid-cols-[24%_minmax(0,1fr)] md:gap-[6%]">
+  <div class="hidden md:block">
+    <Navigation />
+  </div>
+  <main id="content">
+    <h1 class="text-[1.55em] leading-tight font-semibold tracking-[-.034em] md:text-[1.65em]">
+      {project.title}
+    </h1>
+    <div class="mt-2 mb-4 font-mono text-[.81em] text-[#aaa]">{project.metadata}</div>
+    <p>{project.description}</p>
+    <p>{project.summary}</p>
+    <ul class="my-2 flex flex-wrap gap-x-5 md:my-4">
+      {project.links.map(([label, url]) => (
+        <li><a href={url}>{label}</a></li>
+      ))}
+    </ul>
+    <section class="mt-3 border-t border-neutral-700 pt-5 md:mt-7">
+      <slot />
+    </section>
+  </main>
 </div>
+
+<style>
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "";
+    width: .55em;
+    height: .55em;
+    margin-right: .4em;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+  details[open] summary::after { transform: rotate(225deg); }
+</style>
