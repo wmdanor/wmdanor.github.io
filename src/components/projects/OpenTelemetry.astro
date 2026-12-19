@@ -1,0 +1,16 @@
+---
+import Results from "../Results.astro";
+---
+
+<Results
+  title="Time per operation"
+  columns={["Test", "Before", "After"]}
+  rows={[
+    ["SDK · 5 ms", "4,442 ns", "526 ns"],
+    ["OTLP", "2,935 µs", "84 µs"],
+  ]}
+/>
+<p>
+  88% less time per operation with simulated delay. No significant change without
+  delay. OTLP results from separate benchmark linked in issue #6382.
+</p>

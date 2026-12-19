@@ -1,0 +1,25 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProjectPage from "../layouts/Project.astro";
+import { projects, type Project } from "../projects";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.path.slice(1, -1) || undefined },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { Details } = project;
+---
+
+<Layout title={project.title} description={project.description}>
+  <ProjectPage project={project}>
+    <Details />
+  </ProjectPage>
+</Layout>

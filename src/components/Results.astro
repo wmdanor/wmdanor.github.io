@@ -1,0 +1,42 @@
+---
+interface Props {
+  title: string;
+  columns: [string, string, string];
+  rows: [string, string | number, string | number][];
+}
+const { title, columns, rows } = Astro.props;
+---
+
+<h2>{title}</h2>
+<table>
+  <caption class="sr-only">{title}</caption>
+  <thead>
+    <tr>{columns.map((column) => <th scope="col">{column}</th>)}</tr>
+  </thead>
+  <tbody>
+    {rows.map(([label, first, second]) => (
+      <tr>
+        <th scope="row">{label}</th>
+        <td>{first}</td>
+        <td>{second}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<style>
+  table {
+    width: 100%;
+    margin: .7em 0 1em;
+    font-size: clamp(.8125rem, 2.2vw, .95rem);
+    font-variant-numeric: tabular-nums;
+    color: #ddd;
+  }
+  th, td {
+    border-bottom: 1px solid var(--rule);
+    padding-block: .54em;
+    text-align: right;
+  }
+  th:first-child { text-align: left; }
+  th[scope="row"] { font-weight: 400; }
+</style>

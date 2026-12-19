@@ -1,0 +1,50 @@
+---
+import { projects } from "../projects";
+
+const groups = [...new Set(projects.map((project) => project.group))];
+---
+
+<nav aria-label="Projects and contributions">
+  {groups.map((group) => (
+    <section>
+      <h2>{group}</h2>
+      <ul>
+        {projects.filter((project) => project.group === group).map(({ path, label }) => (
+          <li>
+            <a href={path} aria-current={path === Astro.url.pathname ? "page" : undefined}>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</nav>
+
+<style>
+  section + section { margin-top: 1.75em; }
+  h2 {
+    margin-bottom: .85em;
+    font: 600 .81em/1.5 var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: .055em;
+    color: #aaa;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    border-left: 2px solid var(--rule);
+    padding: .6em .75em;
+    font-size: .92em;
+    font-weight: 400;
+    color: #ccc;
+  }
+  a:hover { background: #202020; color: white; }
+  a[aria-current] {
+    border-color: currentColor;
+    background: #242424;
+    color: var(--color-sky-400);
+    font-weight: 600;
+  }
+</style>
